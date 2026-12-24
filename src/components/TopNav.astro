@@ -8,34 +8,31 @@ import instagramIcon from '../assets/work/icon-instagram.png';
 import linkedinIcon from '../assets/work/icon-linkedin.png';
 
 interface Props {
-  // The page this nav sits on: its own item is plain text rather than a link.
-  current?: 'Home' | 'About';
+  // The page this nav sits on, when it is one of the nav's own pages.
+  current?: 'Home' | 'Gallery' | 'About';
 }
 
 const { current } = Astro.props;
 
-// Pages that exist so far; the other items are plain text.
-const hrefs: Record<string, string> = { Home: withBase('/'), About: withBase('/about/') };
+const hrefs: Record<string, string> = {
+  Home: withBase('/'),
+  Gallery: withBase('/gallery/'),
+  About: withBase('/about/'),
+};
 
-// Positions from the left of the nav. The homepage and About page leave out their own item;
-// on About the remaining two shift right.
-const items =
-  current === 'About'
-    ? site.nav.filter((item) => item !== 'About').map((item, i) => ({ item, left: [78, 153][i] }))
-    : site.nav
-        .map((item, i) => ({ item, left: [0, 75, 159][i] }))
-        .filter(({ item }) => item !== current);
+// Each item's position from the left of the nav. The Home, Gallery and About pages leave out their own item.
+const positions: Record<string, Record<string, number>> = {
+  Home: { Gallery: 75, About: 159 },
+  Gallery: { Home: 75, About: 159 },
+  About: { Home: 78, Gallery: 153 },
+};
+const items = Object.entries(positions[current ?? ''] ?? { Home: 0, Gallery: 75, About: 159 });
 ---
 
 <nav aria-label="Main" class="nav-wrap" style={at(630, 52, 200, 18)}>
-  {items.map(({ item, left }) => {
-    const style = `left:${u(left)}`;
-    return hrefs[item] && item !== current ? (
-      <a class="t-nav" href={hrefs[item]} style={style}>{item}</a>
-    ) : (
-      <span class="t-nav" style={style} aria-current={item === current ? 'page' : undefined}>{item}</span>
-    );
-  })}
+  {items.map(([item, left]) => (
+    <a class="t-nav" href={hrefs[item]} style={`left:${u(left)}`}>{item}</a>
+  ))}
 </nav>
 
 <a class="social" href={site.links.instagram} target="_blank" rel="noopener noreferrer" style={at(861, 38, 42, 41.59)}>

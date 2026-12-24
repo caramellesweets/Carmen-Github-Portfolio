@@ -9,6 +9,11 @@ import shutoutSuperstars from '../assets/work/shutout-superstars.png';
 import tradableBitsTile from '../assets/work/tradable-bits-tile.jpg';
 import shutoutSuperstarsTile from '../assets/work/shutout-superstars-tile.jpg';
 import legendOfLolla2Tile from '../assets/work/legend-of-lolla-2-tile.png';
+import myReflection from '../assets/gallery/my-reflection.png';
+import pixelArt from '../assets/gallery/pixel-art.png';
+import conceptWork from '../assets/gallery/concept-work.png';
+import animation from '../assets/gallery/animation.png';
+import threeD from '../assets/gallery/three-d.png';
 
 export const site = {
   name: 'Carmen Yuen',
@@ -17,7 +22,6 @@ export const site = {
   // Messages from the About page's contact form are sent here.
   contactEmail: 'carmenyuen08@gmail.com',
   description: 'Carmen Yuen is a multidisciplinary designer and artist in Toronto.',
-  nav: ['Home', 'Gallery', 'About'],
   links: {
     instagram: 'https://www.instagram.com/caramellesart/?hl=en',
     linkedin: 'http://www.linkedin.com/in/carmen-yuen-2b4aa7186',
@@ -42,7 +46,16 @@ export type Project = {
   href?: string;
 };
 
-// Shown left to right, top to bottom in a 3-column grid.
+// The Gallery page's thumbnails, in the same grid as the homepage's.
+export const gallery: Project[] = [
+  { title: 'My Reflection - Game Experience', image: myReflection, href: '/my-reflection/' },
+  { title: 'Pixel Art Illustration', image: pixelArt },
+  { title: 'Concept Work', image: conceptWork },
+  { title: 'Animation', image: animation },
+  { title: '3D', image: threeD },
+];
+
+// The homepage's thumbnails, shown left to right, top to bottom in a 3-column grid.
 export const projects: Project[] = [
   { title: "Raptors x Hellmann's: Sauce N' Dunk", image: sauceNDunk, href: '/sauce-n-dunk/' },
   { title: 'TFC x LG: Ultra Striker', image: ultraStriker, href: '/ultra-striker/' },

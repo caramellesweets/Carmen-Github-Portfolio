@@ -1,0 +1,74 @@
+---
+// A 3-column grid of thumbnails with captions. Tiles with an href link to their page.
+import { Image } from 'astro:assets';
+import type { Project } from '../data/site';
+import { u, at, vw } from '../utils/canvas';
+import { withBase } from '../utils/url';
+
+interface Props {
+  // Shown left to right, top to bottom.
+  items: Project[];
+  // Top of the first row, and the distance from one row to the next.
+  y: number;
+  rowStep: number;
+}
+
+const { items, y, rowStep } = Astro.props;
+
+const GRID = { x: 67, colStep: 304, w: 282, h: 169 };
+const tiles = items.map((item, i) => ({
+  ...item,
+  x: GRID.x + (i % 3) * GRID.colStep,
+  y: y + Math.floor(i / 3) * rowStep,
+}));
+---
+
+{tiles.map((tile) => {
+  const Tag = tile.href ? 'a' : 'figure';
+  return (
+    <Tag class:list={['tile', { 'tile-link': tile.href }]} href={tile.href && withBase(tile.href)} style={at(tile.x, tile.y, GRID.w, GRID.h + 18)}>
+      <Image
+        src={tile.image}
+        alt={tile.title}
+        width={Math.min(1128, tile.image.width)}
+        widths={[282, 564, 846, 1128].filter((w) => w <= tile.image.width)}
+        sizes={vw(GRID.w)}
+        style={`height:${u(GRID.h)};object-position:${tile.position ?? '50% 50%'}`}
+      />
+      <span class="caption t-strong">{tile.title}</span>
+    </Tag>
+  );
+})}
+
+<style>
+  .tile {
+    display: block;
+    margin: 0;
+    text-decoration: none;
+  }
+
+  .tile img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+    border-radius: calc(10 * var(--u));
+  }
+
+  .tile .caption {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .tile-link img {
+    transition: opacity 0.15s;
+  }
+
+  .tile-link:hover img {
+    opacity: 0.85;
+  }
+
+  .tile-link:focus-visible {
+    outline-offset: calc(3 * var(--u));
+    border-radius: calc(10 * var(--u));
+  }
+</style>

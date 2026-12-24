@@ -1,0 +1,192 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BackLink from '../components/BackLink.astro';
+import TopNav from '../components/TopNav.astro';
+import { site } from '../data/site';
+import { at, vw } from '../utils/canvas';
+import { withBase } from '../utils/url';
+import banner from '../assets/my-reflection/banner.png';
+import poster1 from '../assets/my-reflection/poster-1.png';
+import poster2 from '../assets/my-reflection/poster-2.png';
+import poster3 from '../assets/my-reflection/poster-3.jpg';
+import scene1 from '../assets/my-reflection/scene-1.png';
+import scene2 from '../assets/my-reflection/scene-2.png';
+import sprite1 from '../assets/my-reflection/sprite-1.png';
+import sprite2 from '../assets/my-reflection/sprite-2.png';
+import sprite3 from '../assets/my-reflection/sprite-3.png';
+import sprite4 from '../assets/my-reflection/sprite-4.png';
+import sprite5 from '../assets/my-reflection/sprite-5.png';
+import strip2 from '../assets/my-reflection/strip-2.png';
+import strip3 from '../assets/my-reflection/strip-3.png';
+import strip4 from '../assets/my-reflection/strip-4.png';
+import concept1 from '../assets/my-reflection/concept-1.png';
+import concept2 from '../assets/my-reflection/concept-2.png';
+import concept3 from '../assets/my-reflection/concept-3.png';
+import concept4 from '../assets/my-reflection/concept-4.jpg';
+
+const title = 'My Reflection';
+const youtubeId = '4Z623AKWGcY';
+const gameUrl = 'https://caramellesweets.itch.io/my-reflection';
+
+const intro =
+  'My Reflection was originally developed as my university capstone project. It began as an ambitious idea in exploring interactive media beyond traditional animation. Despite no prior coding experience, I wanted to take on the challenge of bringing my ideas to life and learn some new skills!';
+
+const details = [
+  { label: 'Role', value: 'Student at OCAD University' },
+  { label: 'Tools', value: 'Aesprite, After Effects, Clip Studio Paint, Godot Game Engine' },
+  { label: 'Year', value: '2022' },
+];
+
+// box is [x, y, width, height]. Later images sit on top where the characters overlap.
+const images = [
+  { image: poster1, box: [502, 527, 145, 221], alt: 'Library level map with stained glass windows' },
+  { image: poster2, box: [656, 527, 145, 221], alt: 'Hall level map with two statues and a purple banner' },
+  { image: poster3, box: [809, 527, 145, 221], alt: 'Exterior of the university library' },
+  { image: scene1, box: [67, 762, 223, 125], alt: 'Gameplay: the librarian asks "Are you here to find the golden book?"' },
+  { image: scene2, box: [302, 762, 222, 125], alt: 'Gameplay: the student walking through the library' },
+  { image: sprite1, box: [559, 774, 89, 98], alt: 'Pixel-art character with long red hair' },
+  { image: sprite2, box: [629, 782, 89, 98], alt: 'Pixel-art character with red hair in buns' },
+  { image: sprite3, box: [694, 777, 95, 104], alt: 'Pixel-art character with brown hair' },
+  { image: sprite4, box: [754, 776, 99, 110], alt: 'Pixel-art character with white hair' },
+  { image: sprite5, box: [819, 780, 93, 102], alt: 'Pixel-art character with long pink hair' },
+  { image: strip2, box: [289, 908, 220, 72], alt: 'Blue mushroom forest level' },
+  { image: strip3, box: [513, 908, 219, 72], alt: 'Red level with a sleeping dragon' },
+  { image: strip4, box: [735, 908, 219, 72], alt: 'Party level with balloons and art supplies' },
+  { image: concept1, box: [80, 1015, 190, 147], alt: 'Character concept sketches of the student' },
+  { image: concept2, box: [294, 1014, 168, 140], alt: 'Line sketches of dragon head designs' },
+  { image: concept3, box: [475, 1014, 238, 140], alt: 'Concept art of the four dream levels' },
+  { image: concept4, box: [727, 1014, 185, 140], alt: "The student's expressions, from neutral to exhausted" },
+];
+---
+
+<BaseLayout title={title} description={intro}>
+  <div class="canvas-wrap">
+    <main class="canvas" style="--canvas-height: 1203">
+      <BackLink />
+
+      <TopNav />
+
+      <h1 class="t-name" style={at(67, 66, 511)}>{title}</h1>
+      <p class="t-meta label" style={at(67, 102, 435)}>OCAD - CAPSTONE PROJECT</p>
+
+      <Image
+        class="banner"
+        src={banner}
+        alt="My Reflection key art, a moonlit bamboo garden in pixel art"
+        width={1780}
+        widths={[890, 1780, 2670]}
+        sizes={vw(890)}
+        loading="eager"
+        style={at(67, 143, 890, 204)}
+      />
+
+      <!-- Overview -->
+      <h2 class="t-heading" style={at(67, 370, 480)}>Overview:</h2>
+      <p class="t-body" style={at(67, 397, 435)}>{intro}</p>
+      <div class="t-body" style={at(67, 444, 435)}>
+        <p>This game was inspired by my own experiences navigating through university life, academic stress, anxiety and the struggle to maintain a healthy work-life balance.</p>
+        <p>Follow a university student on her quest to find a mysterious book in the library, believing it holds all the answers she seeks to complete her assignments. Along the way, the game explores the importance of self-care, reminding players to take a moment to look after themselves.</p>
+      </div>
+
+      {details.map((item, i) => (
+        <p class="t-meta" style={at(659, 375 + i * 16, 435)}>
+          <strong class="label">{item.label}:</strong> {item.value}
+        </p>
+      ))}
+      <p class="t-meta" style={at(659, 449, 435)}>
+        <strong class="label">Game:</strong> <a href={gameUrl} target="_blank" rel="noopener noreferrer">Download and Play Here</a>
+      </p>
+
+      <!-- Trailer. YouTube refuses to play embeds that hide which site they are on, hence the referrer policy. -->
+      <iframe
+        class="trailer"
+        src={`https://www.youtube-nocookie.com/embed/${youtubeId}?rel=0&playsinline=1`}
+        title="My Reflection trailer"
+        allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+        loading="lazy"
+        style={at(67, 527, 424, 221)}
+      ></iframe>
+
+      <img
+        class="cover"
+        src={withBase('my-reflection/strip-1.gif')}
+        alt="Animated bamboo garden level"
+        width="1536"
+        height="540"
+        loading="lazy"
+        style={at(67, 908, 218, 72)}
+      />
+      {images.map(({ image, box: [x, y, w, h], alt }) => (
+        <Image
+          class="cover"
+          src={image}
+          alt={alt}
+          width={Math.min(w * 4, image.width)}
+          widths={[w, w * 2, w * 4].filter((width) => width <= image.width)}
+          sizes={vw(w)}
+          style={at(x, y, w, h)}
+        />
+      ))}
+      <h2 class="t-meta label t-center" style={at(284.5, 998, 435)}>Concept Work</h2>
+
+      <footer class="t-copyright" style={at(294.5, 1182, 435)}>{site.copyright}</footer>
+    </main>
+  </div>
+</BaseLayout>
+
+<style>
+  .t-meta {
+    font-size: calc(8 * var(--u));
+    line-height: calc(16 * var(--u));
+    font-weight: 387;
+    letter-spacing: calc(-0.1 * var(--u));
+    white-space: nowrap;
+  }
+
+  .t-meta .label,
+  .t-meta.label {
+    font-weight: 632;
+  }
+
+  .t-meta a {
+    color: #0080ff;
+    text-decoration: none;
+  }
+
+  .t-meta a:hover {
+    text-decoration: underline;
+  }
+
+  .t-center {
+    letter-spacing: calc(-0.3 * var(--u));
+    text-align: center;
+  }
+
+  .t-body {
+    font-size: calc(8 * var(--u));
+    line-height: calc(11 * var(--u));
+    font-weight: 387;
+    letter-spacing: calc(-0.3 * var(--u));
+  }
+
+  .t-body p {
+    margin: 0 0 calc(11 * var(--u));
+  }
+
+  .banner {
+    object-fit: cover;
+    border-radius: calc(20 * var(--u));
+  }
+
+  .trailer {
+    border: 0;
+    background: #000;
+  }
+
+  .cover {
+    object-fit: cover;
+  }
+</style>

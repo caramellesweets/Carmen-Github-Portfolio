@@ -1,17 +1,9 @@
 ---
-import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import TileGrid from '../components/TileGrid.astro';
 import TopNav from '../components/TopNav.astro';
 import { site, projects } from '../data/site';
-import { u, at, vw } from '../utils/canvas';
-import { withBase } from '../utils/url';
-
-const GRID = { x: 67, y: 421, colStep: 304, rowStep: 202, w: 282, h: 169 };
-const tiles = projects.map((project, i) => ({
-  ...project,
-  x: GRID.x + (i % 3) * GRID.colStep,
-  y: GRID.y + Math.floor(i / 3) * GRID.rowStep,
-}));
+import { at } from '../utils/canvas';
 ---
 
 <BaseLayout>
@@ -28,22 +20,7 @@ const tiles = projects.map((project, i) => ({
 
       <!-- Featured Work -->
       <h2 class="t-heading" style={at(67, 376, 480)}>Featured Work</h2>
-      {tiles.map((tile) => {
-        const Tag = tile.href ? 'a' : 'figure';
-        return (
-          <Tag class:list={['tile', { 'tile-link': tile.href }]} href={tile.href && withBase(tile.href)} style={at(tile.x, tile.y, GRID.w, GRID.h + 18)}>
-            <Image
-              src={tile.image}
-              alt={tile.title}
-              width={1128}
-              widths={[282, 564, 846, 1128]}
-              sizes={vw(GRID.w)}
-              style={`height:${u(GRID.h)};object-position:${tile.position ?? '50% 50%'}`}
-            />
-            <span class="caption t-strong">{tile.title}</span>
-          </Tag>
-        );
-      })}
+      <TileGrid items={projects} y={421} rowStep={202} />
 
       <footer class="t-copyright" style={at(294, 1043, 435)}>{site.copyright}</footer>
     </main>
@@ -54,36 +31,5 @@ const tiles = projects.map((project, i) => ({
   .hero {
     background: var(--hero);
     border-radius: calc(20 * var(--u));
-  }
-
-  .tile {
-    display: block;
-    margin: 0;
-    text-decoration: none;
-  }
-
-  .tile img {
-    display: block;
-    width: 100%;
-    object-fit: cover;
-    border-radius: calc(10 * var(--u));
-  }
-
-  .tile .caption {
-    display: block;
-    white-space: nowrap;
-  }
-
-  .tile-link img {
-    transition: opacity 0.15s;
-  }
-
-  .tile-link:hover img {
-    opacity: 0.85;
-  }
-
-  .tile-link:focus-visible {
-    outline-offset: calc(3 * var(--u));
-    border-radius: calc(10 * var(--u));
   }
 </style>

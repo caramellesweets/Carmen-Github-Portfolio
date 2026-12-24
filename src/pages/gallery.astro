@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BackLink from '../components/BackLink.astro';
+import TileGrid from '../components/TileGrid.astro';
+import TopNav from '../components/TopNav.astro';
+import { site, gallery } from '../data/site';
+import { at } from '../utils/canvas';
+---
+
+<BaseLayout title="Gallery" description="Games, pixel art, concept work, animation and 3D by Carmen Yuen.">
+  <div class="canvas-wrap">
+    <main class="canvas" style="--canvas-height: 549">
+      <BackLink />
+
+      <TopNav current="Gallery" />
+
+      <h1 class="t-name" style={at(67, 66, 511)}>Gallery</h1>
+      <TileGrid items={gallery} y={115} rowStep={204} />
+
+      <footer class="t-copyright" style={at(294.5, 524, 435)}>{site.copyright}</footer>
+    </main>
+  </div>
+</BaseLayout>
