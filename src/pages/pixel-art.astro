@@ -1,0 +1,62 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BackLink from '../components/BackLink.astro';
+import TopNav from '../components/TopNav.astro';
+import { site } from '../data/site';
+import { at, vw } from '../utils/canvas';
+import { withBase } from '../utils/url';
+import art1 from '../assets/pixel-art/art-1.png';
+import art2 from '../assets/pixel-art/art-2.jpg';
+import art3 from '../assets/pixel-art/art-3.png';
+
+// box is [x, y, width, height].
+const stills = [
+  { image: art1, box: [67, 113, 187, 249], alt: 'Girl with an umbrella among bottled flowers, seen through a porthole above a lotus pond' },
+  { image: art2, box: [270, 113, 249, 249], alt: 'Animals in Halloween costumes outside a bunny bakery' },
+  { image: art3, box: [535, 113, 196, 249], alt: 'Horned character with a teal water dragon' },
+];
+
+// Animated GIFs, served as they are from public/pixel-art/ so they keep animating.
+const gifs = [
+  { file: 'art-4.gif', box: [749, 113, 186, 248], alt: 'Two characters resting together in front of a green stained glass window' },
+  { file: 'art-5.gif', box: [67, 374, 187, 281], alt: 'Isometric courtyard at night with lanterns, stone lions and a red tree' },
+  { file: 'pool-of-wonder.gif', box: [270, 374, 187, 281], alt: 'Pool of Wonder: a girl sitting at the bottom of a pool among sea creatures' },
+  { file: 'how-can-one-sleep.gif', box: [474, 374, 187, 281], alt: 'How Can One Sleep: one airplane passenger asleep beside another who is wide awake' },
+];
+---
+
+<BaseLayout title="Pixel Art" description="Pixel art illustrations and animations by Carmen Yuen.">
+  <div class="canvas-wrap">
+    <main class="canvas" style="--canvas-height: 716">
+      <BackLink />
+
+      <TopNav />
+
+      <h1 class="t-name" style={at(67, 66, 511)}>Pixel Art</h1>
+
+      {stills.map(({ image, box: [x, y, w, h], alt }) => (
+        <Image
+          class="art"
+          src={image}
+          alt={alt}
+          width={Math.min(w * 4, image.width)}
+          widths={[w, w * 2, w * 4].filter((width) => width <= image.width)}
+          sizes={vw(w)}
+          style={at(x, y, w, h)}
+        />
+      ))}
+      {gifs.map(({ file, box: [x, y, w, h], alt }) => (
+        <img class="art" src={withBase(`pixel-art/${file}`)} alt={alt} loading="lazy" style={at(x, y, w, h)} />
+      ))}
+
+      <footer class="t-copyright" style={at(294.5, 696, 435)}>{site.copyright}</footer>
+    </main>
+  </div>
+</BaseLayout>
+
+<style>
+  .art {
+    object-fit: cover;
+  }
+</style>

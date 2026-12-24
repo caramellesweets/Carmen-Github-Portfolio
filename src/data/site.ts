@@ -49,7 +49,7 @@ export type Project = {
 // The Gallery page's thumbnails, in the same grid as the homepage's.
 export const gallery: Project[] = [
   { title: 'My Reflection - Game Experience', image: myReflection, href: '/my-reflection/' },
-  { title: 'Pixel Art Illustration', image: pixelArt },
+  { title: 'Pixel Art Illustration', image: pixelArt, href: '/pixel-art/' },
   { title: 'Concept Work', image: conceptWork },
   { title: 'Animation', image: animation },
   { title: '3D', image: threeD },
