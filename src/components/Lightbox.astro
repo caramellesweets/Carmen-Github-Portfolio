@@ -1,0 +1,92 @@
+---
+// Shows a larger version of an image when a button with `data-full` (image URL) and `data-alt` is clicked.
+// Add it once to a page, outside the canvas. Right-clicking and dragging are blocked on the buttons and
+// the enlarged image. This only deters casual saving: anything a browser shows can still be captured.
+---
+
+<dialog class="lightbox" aria-label="Enlarged image">
+  <img alt="" draggable="false" />
+  <button class="lightbox-close" type="button" aria-label="Close">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+  </button>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('.lightbox')!;
+  const image = dialog.querySelector('img')!;
+
+  document.querySelectorAll<HTMLButtonElement>('button[data-full]').forEach((button) => {
+    button.addEventListener('click', () => {
+      image.src = button.dataset.full!;
+      image.alt = button.dataset.alt ?? '';
+      dialog.showModal();
+    });
+  });
+
+  // Clicking anywhere closes it; Escape is built in to <dialog>.
+  dialog.addEventListener('click', () => dialog.close());
+  // Clear the image so the next one never flashes the previous picture.
+  dialog.addEventListener('close', () => image.removeAttribute('src'));
+
+  for (const type of ['contextmenu', 'dragstart']) {
+    document.addEventListener(type, (event) => {
+      if ((event.target as Element).closest('.lightbox, button[data-full]')) event.preventDefault();
+    });
+  }
+</script>
+
+<style>
+  .lightbox {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    background: rgba(0, 0, 0, 0.85);
+    cursor: zoom-out;
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
+
+  .lightbox[open] {
+    display: grid;
+    place-items: center;
+  }
+
+  .lightbox::backdrop {
+    background: none;
+  }
+
+  /* The image ignores the pointer, so browsers don't offer "Save image" on it. */
+  .lightbox img {
+    max-width: 94vw;
+    max-height: 90dvh;
+    pointer-events: none;
+  }
+
+  .lightbox-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.6);
+    cursor: pointer;
+  }
+
+  .lightbox-close:focus-visible {
+    outline-color: #fff;
+  }
+
+  .lightbox-close svg {
+    display: block;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+</style>

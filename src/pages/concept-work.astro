@@ -1,0 +1,144 @@
+---
+import { Image, getImage } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BackLink from '../components/BackLink.astro';
+import Lightbox from '../components/Lightbox.astro';
+import TopNav from '../components/TopNav.astro';
+import { site } from '../data/site';
+import { at, vw } from '../utils/canvas';
+import deemo1 from '../assets/concept-work/deemo-1.png';
+import deemo2 from '../assets/concept-work/deemo-2.png';
+import deemo3 from '../assets/concept-work/deemo-3.png';
+import character1 from '../assets/concept-work/character-1.jpg';
+import character2 from '../assets/concept-work/character-2.png';
+import character3 from '../assets/concept-work/character-3.png';
+import character4 from '../assets/concept-work/character-4.png';
+import character5 from '../assets/concept-work/character-5.png';
+import character6 from '../assets/concept-work/character-6.png';
+import character7 from '../assets/concept-work/character-7.png';
+import character8 from '../assets/concept-work/character-8.png';
+import character9 from '../assets/concept-work/character-9.png';
+import soulReapers1 from '../assets/concept-work/soul-reapers-1.png';
+import soulReapers2 from '../assets/concept-work/soul-reapers-2.png';
+import soulReapers3 from '../assets/concept-work/soul-reapers-3.png';
+import soulReapers4 from '../assets/concept-work/soul-reapers-4.png';
+
+// box is [x, y, width, height].
+const sections = [
+  {
+    heading: 'Storyboards',
+    y: 102,
+    images: [
+      { image: deemo1, box: [149, 155, 234, 138], alt: 'Deemo storyboards, page 1: the title card and a girl visiting a hooded figure in a library' },
+      { image: deemo2, box: [395, 155, 234, 138], alt: 'Deemo storyboards, page 2: the hooded figure meets Deemo at a piano, then finds a falling book' },
+      { image: deemo3, box: [640, 155, 234, 138], alt: 'Deemo storyboards, page 3: a photo in the book reveals the past, and the hooded figure lifts its mask' },
+    ],
+  },
+  {
+    heading: 'Character Design:',
+    y: 317,
+    images: [
+      { image: character1, box: [67, 333, 252, 195], alt: 'Character turnaround of a girl scout from six angles' },
+      { image: character2, box: [334, 358, 168, 126], alt: 'Girl scout in color with pose and expression sketches' },
+      { image: character3, box: [512, 360, 188, 124], alt: 'Ruby, the girl scout, in five color poses' },
+      { image: character4, box: [711, 358, 163, 121], alt: 'Sketches of the girl scout with cat-like companion creatures' },
+      { image: character5, box: [67, 499, 187, 115], alt: 'Sketches of the girl reading and talking' },
+      { image: character6, box: [263, 495, 179, 119], alt: 'Action and sitting pose sketches' },
+      { image: character7, box: [442, 499, 161, 115], alt: 'Outfit sketches with a hard hat, backpack and pickaxe' },
+      { image: character8, box: [605, 505, 157, 109], alt: 'Outfit sketches with a dress, coat and staff' },
+      { image: character9, box: [771, 505, 169, 113], alt: 'Character silhouette studies' },
+    ],
+  },
+  {
+    heading: 'Soul Reapers: Concept Work',
+    y: 648,
+    images: [
+      { image: soulReapers1, box: [67, 664, 236, 148], alt: 'Environment concept of a stone shrine with a hooded statue' },
+      { image: soulReapers2, box: [308, 664, 222, 148], alt: 'Prop concept: the Soul Task Tablet and its pen' },
+      { image: soulReapers3, box: [534, 664, 159, 148], alt: 'Four stone archway concepts for different regions' },
+      { image: soulReapers4, box: [699, 664, 222, 148], alt: 'Character concepts: the Child Soul Collector and the Soul Collector' },
+    ],
+  },
+];
+
+// Larger versions, downloaded only when an image is clicked.
+const fullUrls = new Map(
+  await Promise.all(
+    sections
+      .flatMap((section) => section.images)
+      .map(async ({ image }) => [image, (await getImage({ src: image, width: Math.min(2340, image.width) })).src] as const),
+  ),
+);
+---
+
+<BaseLayout title="Concept Art" description="Storyboards, character design and concept work by Carmen Yuen.">
+  <div class="canvas-wrap">
+    <main class="canvas" style="--canvas-height: 851">
+      <BackLink />
+
+      <TopNav />
+
+      <h1 class="t-name" style={at(67, 66, 511)}>Concept Art</h1>
+
+      {sections.map((section, i) => (
+        <>
+          <h2 class="t-label" style={at(67, section.y, 435)}>{section.heading}</h2>
+          {i === 0 && <h3 class="t-label t-center" style={at(294, 139, 435)}>Deemo</h3>}
+          {section.images.map(({ image, box: [x, y, w, h], alt }) => (
+            <button
+              class="zoom"
+              type="button"
+              data-full={fullUrls.get(image)}
+              data-alt={alt}
+              aria-haspopup="dialog"
+              style={at(x, y, w, h)}
+            >
+              <Image class="art" src={image} alt={alt} width={w * 4} widths={[w, w * 2, w * 4]} sizes={vw(w)} draggable="false" />
+            </button>
+          ))}
+        </>
+      ))}
+
+      <footer class="t-copyright" style={at(294, 826, 435)}>{site.copyright}</footer>
+    </main>
+  </div>
+  <Lightbox />
+</BaseLayout>
+
+<style>
+  .t-label {
+    font-size: calc(8 * var(--u));
+    line-height: calc(16 * var(--u));
+    font-weight: 632;
+    letter-spacing: calc(-0.1 * var(--u));
+    white-space: nowrap;
+  }
+
+  .t-center {
+    letter-spacing: calc(-0.3 * var(--u));
+    text-align: center;
+  }
+
+  .zoom {
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
+
+  /* The image ignores the pointer, so browsers don't offer "Save image" on it. */
+  .art {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    transition: opacity 0.15s;
+  }
+
+  .zoom:hover .art {
+    opacity: 0.85;
+  }
+</style>
