@@ -22,6 +22,10 @@ import soulReapers1 from '../assets/concept-work/soul-reapers-1.png';
 import soulReapers2 from '../assets/concept-work/soul-reapers-2.png';
 import soulReapers3 from '../assets/concept-work/soul-reapers-3.png';
 import soulReapers4 from '../assets/concept-work/soul-reapers-4.png';
+import robotArena1 from '../assets/concept-work/robot-arena-1.jpg';
+import robotArena2 from '../assets/concept-work/robot-arena-2.jpg';
+import robotArena3 from '../assets/concept-work/robot-arena-3.jpg';
+import robotArena4 from '../assets/concept-work/robot-arena-4.jpg';
 
 // box is [x, y, width, height].
 const sections = [
@@ -59,6 +63,16 @@ const sections = [
       { image: soulReapers4, box: [699, 664, 222, 148], alt: 'Character concepts: the Child Soul Collector and the Soul Collector' },
     ],
   },
+  {
+    heading: 'Robot Arena',
+    y: 848,
+    images: [
+      { image: robotArena1, box: [67, 864, 210, 126], alt: 'Robotic Style Concept: seven robot designs in grayscale' },
+      { image: robotArena2, box: [282, 864, 210, 126], alt: 'Sketch of a small robot with a glowing purple weapon shocking another robot' },
+      { image: robotArena3, box: [497, 864, 210, 126], alt: 'Sketch of a small robot firing an orange blast at a larger robot' },
+      { image: robotArena4, box: [712, 864, 210, 126], alt: 'Sketch of a flame-wielding figure between two tall animal robots, with a tiny robot below' },
+    ],
+  },
 ];
 
 // Larger versions, downloaded only when an image is clicked.
@@ -73,7 +87,7 @@ const fullUrls = new Map(
 
 <BaseLayout title="Concept Art" description="Storyboards, character design and concept work by Carmen Yuen.">
   <div class="canvas-wrap">
-    <main class="canvas" style="--canvas-height: 851">
+    <main class="canvas" style="--canvas-height: 1029">
       <BackLink />
 
       <TopNav />
@@ -99,7 +113,7 @@ const fullUrls = new Map(
         </>
       ))}
 
-      <footer class="t-copyright" style={at(294, 826, 435)}>{site.copyright}</footer>
+      <footer class="t-copyright" style={at(294, 1004, 435)}>{site.copyright}</footer>
     </main>
   </div>
   <Lightbox />
