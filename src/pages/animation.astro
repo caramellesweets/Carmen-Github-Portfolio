@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BackLink from '../components/BackLink.astro';
+import TopNav from '../components/TopNav.astro';
+import { site } from '../data/site';
+import { at } from '../utils/canvas';
+
+// Vimeo videos, left to right.
+const videos = [
+  { id: '467221191', title: 'Hear Me Out', x: 67 },
+  { id: '467225166', title: 'Different Worlds', x: 380 },
+  { id: '467217597', title: 'Magical Costumes', x: 693 },
+];
+---
+
+<BaseLayout title="Animation" description="Animated shorts by Carmen Yuen.">
+  <div class="canvas-wrap">
+    <main class="canvas" style="--canvas-height: 400">
+      <BackLink />
+
+      <TopNav />
+
+      <h1 class="t-name" style={at(67, 66, 511)}>Animation</h1>
+
+      {videos.map(({ id, title, x }) => (
+        <iframe
+          class="video"
+          src={`https://player.vimeo.com/video/${id}?dnt=1`}
+          title={title}
+          allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+          loading="lazy"
+          style={at(x, 120, 264, 168)}
+        ></iframe>
+      ))}
+
+      <footer class="t-copyright" style={at(293, 363, 435)}>{site.copyright}</footer>
+    </main>
+  </div>
+</BaseLayout>
+
+<style>
+  .video {
+    border: 0;
+    background: #000;
+  }
+</style>
