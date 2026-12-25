@@ -52,7 +52,7 @@ export const gallery: Project[] = [
   { title: 'Pixel Art Illustration', image: pixelArt, href: '/pixel-art/' },
   { title: 'Concept Work', image: conceptWork, href: '/concept-work/' },
   { title: 'Animation', image: animation, href: '/animation/' },
-  { title: '3D', image: threeD },
+  { title: '3D', image: threeD, href: '/3d/' },
 ];
 
 // The homepage's thumbnails, shown left to right, top to bottom in a 3-column grid.

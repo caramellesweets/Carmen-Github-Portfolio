@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BackLink from '../components/BackLink.astro';
+import TopNav from '../components/TopNav.astro';
+import { site } from '../data/site';
+import { at, vw } from '../utils/canvas';
+import render1 from '../assets/three-d/render-1.png';
+import render2 from '../assets/three-d/render-2.png';
+import render3 from '../assets/three-d/render-3.png';
+import render4 from '../assets/three-d/render-4.png';
+import render5 from '../assets/three-d/render-5.png';
+import render6 from '../assets/three-d/render-6.png';
+
+// box is [x, y, width, height].
+const renders = [
+  { image: render1, box: [115, 112, 260, 146], alt: '3D render of a brick bakery with pink trees and outdoor tables' },
+  { image: render2, box: [386, 112, 260, 146], alt: '3D render of a fennec fox chef beside a strawberry cake' },
+  { image: render3, box: [656, 112, 260, 146], alt: '3D render of a balancing stack of objects with the Mona Lisa, wooden blocks and flames' },
+  { image: render4, box: [115, 278, 260, 146], alt: '3D render of objects and lemons drifting underwater' },
+  { image: render5, box: [386, 278, 260, 146], alt: '3D render of a blue and gold gallery hall with paintings and an easel' },
+  { image: render6, box: [656, 278, 259, 146], alt: '3D render of colorful starfish on sand' },
+];
+---
+
+<BaseLayout title="3D" description="3D renders by Carmen Yuen.">
+  <div class="canvas-wrap">
+    <main class="canvas" style="--canvas-height: 557">
+      <BackLink />
+
+      <TopNav />
+
+      <h1 class="t-name" style={at(67, 66, 511)}>3D</h1>
+
+      {renders.map(({ image, box: [x, y, w, h], alt }) => (
+        <Image
+          class="render"
+          src={image}
+          alt={alt}
+          width={Math.min(w * 4, image.width)}
+          widths={[w, w * 2, Math.min(w * 4, image.width)]}
+          sizes={vw(w)}
+          style={at(x, y, w, h)}
+        />
+      ))}
+
+      <footer class="t-copyright" style={at(294, 461, 435)}>{site.copyright}</footer>
+    </main>
+  </div>
+</BaseLayout>
+
+<style>
+  .render {
+    object-fit: cover;
+  }
+</style>
